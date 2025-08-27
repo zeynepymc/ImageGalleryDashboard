@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "feedbackOptions",
+    "file_id",
+    "imageParams",
+    "operation_id",
+    "styleName",
+    "type"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "feedbackOptions": {
+      "type": "object",
+      "required": [
+        "description",
+        "operationType",
+        "optionId",
+        "optionType"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "operationType": {
+          "type": "string"
+        },
+        "optionId": {
+          "type": "string"
+        },
+        "optionType": {
+          "type": "string"
+        }
+      }
+    },
+    "file_id": {
+      "type": "string"
+    },
+    "imageParams": {
+      "type": "object",
+      "required": [
+        "angle",
+        "dimension",
+        "gender",
+        "height",
+        "offset",
+        "order",
+        "originx",
+        "originy",
+        "width"
+      ],
+      "properties": {
+        "angle": {
+          "type": "integer"
+        },
+        "dimension": {
+          "type": "integer"
+        },
+        "gender": {
+          "type": "string"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "offset": {
+          "$ref": "#/$defs/Double"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "originx": {
+          "type": "integer"
+        },
+        "originy": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        }
+      }
+    },
+    "operation_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "styleName": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Double": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$numberDouble": {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

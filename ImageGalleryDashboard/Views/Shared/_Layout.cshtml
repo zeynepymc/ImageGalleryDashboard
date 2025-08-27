@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--  Sayfanın mobil cihazlara uyumlu görünmesini sağlar. -->
+
+    <title>@ViewData["Title"] - Image Gallery Dashboard</title>
+    <!-- ViewData["Title"]: Controller’dan gelen başlık verisi. -->
+    <!-- Sayfa başlığı dinamik olarak değiştirilir. -->
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <!-- Gerekli kütüphanelerin eklemesi -->
+    <!-- asp-append-version="true": Tarayıcı önbellek sorunlarını engeller. --> 
+
+</head>
+
+<body>
+    <div class="main-wrapper"> <!-- Tüm içerik bu kapsayıcı içinde düzenlenir. -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-search"></i> Filters
+            </div>
+            <div class="sidebar-content">
+                <!-- Filters bölümü her View’e özel tanımlanabilir. -->
+                @* Index.cshtml'deki @section Filters buraya render edilecek *@
+                @RenderSection("Filters", required: false)
+            </div>
+        </aside>
+
+        <div class="content-wrapper">
+            <header class="app-header">
+                <h1 class="dashboard-title">Image Gallery Dashboard</h1>
+                @if (ViewContext.ViewData.Model is ImageGalleryDashboard.Models.ImageDashboardViewModel dashboardModel)
+                {
+                    <!-- View'e gönderilen modelin ImageDashboardViewModel olup olmadığı kontrol edilir.
+                        Eğer doğruysa sayfadaki görsel sayısı hesaplanır ve gösterilir.
+                    -->
+
+                    @if (dashboardModel.TotalCount == 0)
+                    {
+                        <span class="image-count">No Images Found</span>
+                    }
+                    else
+                    {
+                        var startIndex = (dashboardModel.Filters.PageNumber - 1) * dashboardModel.Filters.PageSize + 1;
+                        var endIndex = Math.Min(dashboardModel.Filters.PageNumber * dashboardModel.Filters.PageSize, dashboardModel.TotalCount);
+                        <span class="image-count">Showing @startIndex-@endIndex of @dashboardModel.TotalCount Images</span>
+                    }
+                }
+                else
+                {
+                    <span class="image-count">Loading Images...</span>
+                }
+            </header>
+
+            <main role="main" class="pb-3">
+                @RenderBody()  
+                <!--  Controller’daki Action’ın döndürdüğü View’in içeriğini bu alana yerleştirir. 
+                Yani değişken içerik burada görüntülenir. -->
+            </main>
+
+           
+            <footer class="footer">
+                <div class="container">
+                    &copy; @DateTime.Now.Year - ImageGalleryDashboard - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    <!-- asp-controller, asp-action: Razor syntax ile linklerin yönlendirilmesini sağlar. 
+                    Bu örnekte, HomeController → Privacy action'ına gider. -->
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/tr.js"></script> 
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <!-- jQuery ve Bootstrap JS: Sayfaya etkileşim katmak için. 
+         Flatpickr: Tarih seçici bileşen.
+         flatpickr/dist/l10n/tr.js: Türkçe takvim desteği.
+         site.js: Projeye özgü özel JavaScript’ler.
+    -->
+
+    @await RenderSectionAsync("Scripts", required: false) 
+    <!-- Her View dosyası kendi section Scripts { ... } tanımını yapabilir ve o JavaScript buraya render edilir. -->
+
+</body>
+</html>

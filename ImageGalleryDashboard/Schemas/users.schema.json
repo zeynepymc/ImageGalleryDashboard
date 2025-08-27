@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "apple_notification_tokens",
+    "appleUser",
+    "appsflyerData",
+    "createdAt",
+    "hash",
+    "isSubscribed",
+    "policyAccepted",
+    "subscription",
+    "updatedAt",
+    "videoQuota"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "apple_notification_tokens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "appleUser": {
+      "type": "object",
+      "required": [
+        "accessToken",
+        "idToken",
+        "refreshToken"
+      ],
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        },
+        "idToken": {
+          "type": "string"
+        },
+        "refreshToken": {
+          "type": "string"
+        }
+      }
+    },
+    "appsflyerData": {
+      "type": "object",
+      "required": [
+        "appsFlyerId",
+        "attStatus",
+        "idfa",
+        "idfv"
+      ],
+      "properties": {
+        "appsFlyerId": {
+          "type": "string"
+        },
+        "attStatus": {
+          "type": "string"
+        },
+        "idfa": {
+          "type": "string"
+        },
+        "idfv": {
+          "type": "string"
+        }
+      }
+    },
+    "createdAt": {
+      "$ref": "#/$defs/Date"
+    },
+    "hash": {
+      "type": "string"
+    },
+    "isSubscribed": {
+      "type": "boolean"
+    },
+    "lastActive": {
+      "$ref": "#/$defs/Date"
+    },
+    "location": {
+      "type": "string"
+    },
+    "policyAccepted": {
+      "type": "object",
+      "required": [
+        "url",
+        "version"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        }
+      }
+    },
+    "subscription": {
+      "type": "object",
+      "required": [
+        "lastNotification",
+        "originalTransactionId",
+        "productId",
+        "remainingVideoCount",
+        "renewalInfo",
+        "status",
+        "transactionId",
+        "transactionInfo"
+      ],
+      "properties": {
+        "lastNotification": {
+          "type": "object",
+          "required": [
+            "notificationType",
+            "receivedAt"
+          ],
+          "properties": {
+            "notificationType": {
+              "type": "string"
+            },
+            "receivedAt": {
+              "$ref": "#/$defs/Date"
+            }
+          }
+        },
+        "originalTransactionId": {
+          "type": "string"
+        },
+        "productId": {
+          "type": "string"
+        },
+        "remainingVideoCount": {
+          "type": "integer"
+        },
+        "renewalInfo": {
+          "type": "object",
+          "required": [
+            "autoRenewStatus"
+          ],
+          "properties": {
+            "autoRenewStatus": {
+              "type": "boolean"
+            }
+          }
+        },
+        "status": {
+          "type": "string"
+        },
+        "transactionId": {
+          "type": "string"
+        },
+        "transactionInfo": {
+          "type": "object",
+          "required": [
+            "expiresDate",
+            "originalPurchaseDate",
+            "purchaseDate"
+          ],
+          "properties": {
+            "expiresDate": {
+              "type": [
+                "integer",
+                "integer"
+              ]
+            },
+            "lastRenewedDate": {
+              "$ref": "#/$defs/Date"
+            },
+            "originalPurchaseDate": {
+              "type": [
+                "integer",
+                "integer"
+              ]
+            },
+            "purchaseDate": {
+              "type": [
+                "integer",
+                "integer"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/Date"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "videoQuota": {
+      "type": "object",
+      "required": [
+        "active",
+        "quota",
+        "quotaRenewalPeriod",
+        "startDate"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "quota": {
+          "type": "integer"
+        },
+        "quotaRenewalPeriod": {
+          "type": "string"
+        },
+        "startDate": {
+          "$ref": "#/$defs/Date"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

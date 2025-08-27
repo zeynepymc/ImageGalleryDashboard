@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "createdAt",
+    "jobJson",
+    "location",
+    "startedAt",
+    "state",
+    "stateTransitions",
+    "type",
+    "updatedAt",
+    "user_id"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "createdAt": {
+      "$ref": "#/$defs/Date"
+    },
+    "dfStylePackId": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "jobJson": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "appId": {
+              "type": "string"
+            },
+            "arguments": {
+              "type": "object",
+              "required": [
+                "image_url"
+              ],
+              "properties": {
+                "enable_safety_checker": {
+                  "type": "boolean"
+                },
+                "guidance_scale": {
+                  "$ref": "#/$defs/Double"
+                },
+                "image_url": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                },
+                "n": {
+                  "$ref": "#/$defs/Double"
+                },
+                "num_images": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Double"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "num_inference_steps": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Double"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "prompt": {
+                  "type": "string"
+                },
+                "quality": {
+                  "type": "string"
+                },
+                "scale": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/Double"
+                    },
+                    {
+                      "type": "integer"
+                    }
+                  ]
+                },
+                "seed": {
+                  "type": "null"
+                },
+                "size": {
+                  "type": "string"
+                }
+              }
+            },
+            "concepts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "content_type",
+                  "source_file_extension",
+                  "source_id",
+                  "source_url",
+                  "user_id"
+                ],
+                "properties": {
+                  "content_type": {
+                    "type": "string"
+                  },
+                  "order": {
+                    "type": "integer"
+                  },
+                  "source_file_extension": {
+                    "type": "string"
+                  },
+                  "source_id": {
+                    "type": "string"
+                  },
+                  "source_url": {
+                    "type": "string"
+                  },
+                  "user_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "id": {
+              "type": "string"
+            },
+            "inference": {
+              "type": "object",
+              "required": [
+                "tasks"
+              ],
+              "properties": {
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "_id",
+                      "prompt",
+                      "seed"
+                    ],
+                    "properties": {
+                      "_id": {
+                        "$ref": "#/$defs/ObjectId"
+                      },
+                      "cover": {
+                        "type": "string"
+                      },
+                      "cover_url": {
+                        "type": "string"
+                      },
+                      "coverOrder": {
+                        "type": "integer"
+                      },
+                      "coverVideo": {
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "$ref": "#/$defs/Date"
+                      },
+                      "df_style_id": {
+                        "$ref": "#/$defs/ObjectId"
+                      },
+                      "duration": {
+                        "type": "integer"
+                      },
+                      "guidanceScale": {
+                        "$ref": "#/$defs/Double"
+                      },
+                      "hash": {
+                        "type": "string"
+                      },
+                      "height": {
+                        "type": "integer"
+                      },
+                      "is_deepfake_required": {
+                        "type": "boolean"
+                      },
+                      "is_face_detection_required": {
+                        "type": "boolean"
+                      },
+                      "isFeatured": {
+                        "type": "boolean"
+                      },
+                      "isProPack": {
+                        "type": "boolean"
+                      },
+                      "max_duration": {
+                        "type": "integer"
+                      },
+                      "mergeStep": {
+                        "type": "integer"
+                      },
+                      "model": {
+                        "type": "string"
+                      },
+                      "motion_mode": {
+                        "type": "string"
+                      },
+                      "negative_prompt": {
+                        "type": "string"
+                      },
+                      "negativePrompt": {
+                        "type": "string"
+                      },
+                      "noImages": {
+                        "type": "integer"
+                      },
+                      "number_of_images_for_person": {
+                        "type": "integer"
+                      },
+                      "numSteps": {
+                        "type": "integer"
+                      },
+                      "order": {
+                        "type": "integer"
+                      },
+                      "person_count": {
+                        "type": "integer"
+                      },
+                      "personCount": {
+                        "type": "integer"
+                      },
+                      "price": {
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "type": "string"
+                      },
+                      "quality": {
+                        "type": "string"
+                      },
+                      "seed": {
+                        "type": "integer"
+                      },
+                      "style": {
+                        "type": "string"
+                      },
+                      "style_dir": {
+                        "type": "string"
+                      },
+                      "style_name": {
+                        "type": "string"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "template_id": {
+                        "type": [
+                          "integer",
+                          "integer"
+                        ]
+                      },
+                      "thumbnail_url": {
+                        "type": "string"
+                      },
+                      "thumbnail_video_url": {
+                        "type": "string"
+                      },
+                      "thumbnails": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "timeOut": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "updated_at": {
+                        "$ref": "#/$defs/Date"
+                      },
+                      "useCrop": {
+                        "type": "boolean"
+                      },
+                      "visible": {
+                        "type": "boolean"
+                      },
+                      "watermark": {
+                        "type": "boolean"
+                      },
+                      "width": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "model_name": {
+              "type": "string"
+            },
+            "training": {
+              "type": "object",
+              "required": [
+                "model",
+                "train_steps"
+              ],
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "train_steps": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "location": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    },
+    "pack_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "startedAt": {
+      "$ref": "#/$defs/Date"
+    },
+    "state": {
+      "type": "string"
+    },
+    "stateTransitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state",
+          "updatedAt"
+        ],
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "$ref": "#/$defs/Date"
+          }
+        }
+      }
+    },
+    "style_ids": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectId"
+          }
+        }
+      ]
+    },
+    "type": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "$ref": "#/$defs/Date"
+    },
+    "user_id": {
+      "$ref": "#/$defs/ObjectId"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Double": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$numberDouble": {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

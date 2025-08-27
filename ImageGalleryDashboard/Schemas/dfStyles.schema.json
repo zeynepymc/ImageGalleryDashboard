@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "guidanceScale",
+    "hash",
+    "height",
+    "mergeStep",
+    "negativePrompt",
+    "noImages",
+    "numSteps",
+    "prompt",
+    "seed",
+    "style",
+    "timeOut",
+    "useCrop",
+    "width"
+  ],
+  "properties": {
+    "_id": {
+      "$ref": "#/$defs/ObjectId"
+    },
+    "guidanceScale": {
+      "$ref": "#/$defs/Double"
+    },
+    "hash": {
+      "type": "string"
+    },
+    "height": {
+      "type": "integer"
+    },
+    "mergeStep": {
+      "type": "integer"
+    },
+    "negativePrompt": {
+      "type": "string"
+    },
+    "noImages": {
+      "type": "integer"
+    },
+    "numSteps": {
+      "type": "integer"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "style": {
+      "type": "string"
+    },
+    "timeOut": {
+      "type": "integer"
+    },
+    "useCrop": {
+      "type": "boolean"
+    },
+    "width": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "ObjectId": {
+      "type": "object",
+      "properties": {
+        "$oid": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{24}$"
+        }
+      },
+      "required": [
+        "$oid"
+      ],
+      "additionalProperties": false
+    },
+    "Double": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "$numberDouble": {
+              "enum": [
+                "Infinity",
+                "-Infinity",
+                "NaN"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,387 @@
+/* Genel Stil Deðiþkenleri */
+:root {
+    --primary-blue: #007bff; /* Örnek Bootstrap mavisi */
+    --dark-blue: #2c3e50; /* Genel arka plan için koyu mavi/mor tonu */
+    --sidebar-bg: #2d3855; /* Sol panelin arka plan rengi */
+    --header-bg: #fff; /* Üst baþlýk arka planý */
+    --card-bg: #fff; /* Kartlarýn arka planý */
+    --text-light: #f8f9fa; /* Açýk renkli metin */
+    --text-dark: #343a40; /* Koyu renkli metin */
+    --border-color: #e9ecef; /* Genel kenarlýk rengi */
+    --shadow: rgba(0, 0, 0, 0.1); /* Hafif gölge */
+    --light-grey: #e9ecef; /* Açýk gri */
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /* Daha modern bir font */
+    background-color: #f0f2f5; /* Hafif gri bir arka plan */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Yatay kaydýrmayý engelle */
+}
+
+/* Ana Düzen (Main Layout) */
+.main-wrapper {
+    display: flex;
+    min-height: 100vh; /* Tam ekran yüksekliði */
+    background-color: var(--dark-blue); /* Tüm ekranýn arkasýndaki koyu mavi */
+}
+
+/* Sol Kenar Çubuðu (Sidebar) Stilleri */
+.sidebar {
+    width: 280px; /* Sabit geniþlik */
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    padding: 20px;
+    box-shadow: 2px 0 5px var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Ortalamak için */
+    gap: 10px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+    .sidebar-header i {
+        color: var(--text-light);
+        font-size: 1.2rem;
+    }
+
+.sidebar-content {
+    flex-grow: 1; /* Ýçeriðin kalan alaný doldurmasýný saðlar */
+}
+
+/* Sað Ýçerik Alaný Stilleri */
+.content-wrapper {
+    flex-grow: 1; /* Kalan alaný doldurur */
+    background-color: #eef2f8; /* Ýçerik alanýnýn arka planý */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.app-header {
+    background-color: var(--header-bg);
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column; /* Dikey hizalama için */
+    align-items: center; /* Ortalamak için */
+    justify-content: center; /* Kutu içindeki içeriði dikeyde ortalamak için */
+}
+
+.dashboard-title {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.image-count {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 5px; /* Baþlýk ile sayý arasýnda boþluk */
+}
+
+/* Form Elemanlarý ve Filtre Alaný Stilleri */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--text-light); /* Sol paneldeki label'lar */
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #4a546c; /* Kenarlýk rengi */
+    border-radius: 6px;
+    background-color: #3b4562; /* Arka plan rengi */
+    color: var(--text-light);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .form-control:focus {
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        outline: none;
+    }
+
+/* Tarih Giriþi Ýkonu */
+.date-input-group {
+    position: relative;
+}
+
+    .date-input-group .form-control {
+        padding-right: 40px; /* Ýkon için boþluk býrak */
+    }
+
+    .date-input-group .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ced4da;
+        pointer-events: none; /* Ýkona týklanmayý engeller, input'a týklanýr */
+    }
+
+/* Dropdown Stilleri */
+.custom-select {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #4a546c;
+    border-radius: 6px;
+    background-color: #3b4562;
+    color: var(--text-light);
+    font-size: 1rem;
+    appearance: none; /* Varsayýlan select okunu kaldýr */
+    /* Özel ok ikonu, base64 kodlanmýþ SVG */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23CED4DA%22%20d%3D%22M287%2069.9H5.4c-7.3%200-11.8%208.6-7.3%2014.2L146.2%20224.2c2.6%202.9%206.9%202.9%209.5%200L294.3%2084.1c4.5-5.6%200-14.2-7.3-14.2z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 12px;
+    cursor: pointer;
+}
+
+/* Buton Stilleri */
+.btn-primary-custom {
+    background-color: #4a69bd; /* Mavi buton rengi */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%; /* Geniþlik tam */
+    margin-bottom: 10px; /* Butonlar arasý boþluk */
+}
+
+    .btn-primary-custom:hover {
+        background-color: #3b5cb0;
+        transform: translateY(-1px);
+    }
+
+.btn-secondary-custom {
+    background-color: #6c757d; /* Gri buton rengi */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+    .btn-secondary-custom:hover {
+        background-color: #5a6268;
+    }
+
+/* Kart Stilleri */
+.image-card-grid {
+    display: grid;
+    /* Otomatik doldurma ile responsive grid. Minimum 280px geniþliðinde, 1fr (kalan alaný paylaþ) */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px; /* Kartlar arasý boþluk */
+    padding: 10px; /* Ýçerik alanýna göre boþluk */
+}
+
+.image-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px var(--shadow);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* Köþelerdeki taþmalarý engeller */
+    cursor: pointer; /* Týklanabilir olduðunu belirtmek için imleci deðiþtir */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Animasyon geçiþi */
+}
+
+    .image-card:hover {
+        transform: translateY(-5px); /* Yukarý doðru hafifçe yüksel */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Gölgeyi derinleþtir */
+    }
+
+.card-tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: white;
+    padding: 5px 15px;
+    border-bottom-left-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+    /* Etiket Renkleri (Tag'lere göre farklý renkler) */
+    .card-tag.generation {
+        background-color: #5cb85c;
+    }
+    /* Yeþil */
+    .card-tag.optimization {
+        background-color: #007bff;
+    }
+    /* Mavi */
+    .card-tag.analytics {
+        background-color: #dc3545;
+    }
+    /* Kýrmýzý */
+    .card-tag.processing {
+        background-color: #ffc107;
+    }
+    /* Sarý */
+    .card-tag.modeling {
+        background-color: #6f42c1;
+    }
+/* Mor */
+
+
+.card-icon {
+    font-size: 3rem;
+    color: #6c757d;
+    margin-bottom: 20px;
+    background-color: var(--light-grey); /* Ýkonun etrafýndaki arka plan */
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-user-id {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.card-detail-group {
+    text-align: left; /* Tüm grubu sola hizala */
+    width: 100%; /* Kartýn geniþliðini doldur */
+    padding-left: 10px; /* Biraz boþluk býrak */
+    margin-top: 15px; /* Kullanýcý ID ile arasýnda boþluk */
+}
+
+.card-detail-item {
+    margin-bottom: 5px; /* Her bir öðe arasýnda boþluk */
+    display: flex; /* Etiket ve deðer yan yana */
+    align-items: center;
+    gap: 5px; /* Etiket ve deðer arasý boþluk */
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8c9096; /* Daha koyu gri */
+    text-transform: uppercase; /* Büyüt harfler */
+}
+
+.detail-value {
+    font-size: 0.9rem;
+    color: var(--text-dark); /* Daha koyu metin rengi */
+    font-weight: 500;
+}
+
+/* Kayýt Bulunamadý Mesajý */
+.no-records-message {
+    text-align: center;
+    color: #6c757d;
+    font-size: 1.1rem;
+    margin-top: 50px;
+    grid-column: 1 / -1; /* Tüm grid alanýný kapla (responsive olmasý için) */
+}
+
+/* Footer Stilleri (_Layout.cshtml'de varsa) */
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9rem;
+    background-color: #f8f9fa;
+    margin-top: auto; /* Footer'ý sayfanýn en altýna iter */
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* Sayfalama Stilleri (Bootstrap Pagination) */
+.pagination .page-item .page-link {
+    color: var(--primary-blue);
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    margin: 0 2px;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+}
+
+.pagination .page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.pagination .page-item .page-link:hover {
+    color: #fff;
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+/* Flatpickr için ekstra stil düzeltmeleri */
+.flatpickr-calendar {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+    .flatpickr-calendar .flatpickr-months .flatpickr-prev-month,
+    .flatpickr-calendar .flatpickr-months .flatpickr-next-month {
+        color: #4a69bd; /* Ok rengi */
+    }
+
+    .flatpickr-calendar .flatpickr-weekday {
+        color: #6c757d; /* Gün baþlýklarý */
+        font-weight: 600;
+    }
+
+    .flatpickr-calendar .flatpickr-day.selected,
+    .flatpickr-calendar .flatpickr-day.startRange,
+    .flatpickr-calendar .flatpickr-day.endRange,
+    .flatpickr-calendar .flatpickr-day.selected.inRange,
+    .flatpickr-calendar .flatpickr-day.startRange.inRange,
+    .flatpickr-calendar .flatpickr-day.endRange.inRange {
+        background-color: #4a69bd;
+        border-color: #4a69bd;
+        color: white;
+    }
+
+    .flatpickr-calendar .flatpickr-day.today:not(.selected):not(.startRange):not(.endRange) {
+        border-color: #4a69bd;
+        color: #4a69bd;
+    }

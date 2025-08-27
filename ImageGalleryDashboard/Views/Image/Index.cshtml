@@ -1,0 +1,174 @@
+﻿@model ImageGalleryDashboard.Models.ImageDashboardViewModel
+
+@{
+    // View'in başlığını belirle
+    ViewData["Title"] = "Dashboard";
+
+    // Model'den filtreleme ve sayfalama bilgilerine daha kolay erişim için değişkenler tanımla
+    var filter = Model.Filters; // Aktif filtre nesnesi
+    var pageNumber = filter.PageNumber; // Geçerli sayfa numarası
+    var pageSize = filter.PageSize;     // Bir sayfadaki kayıt sayısı
+    var totalPages = Model.TotalPages;  // Toplam sayfa sayısı
+    var totalCount = Model.TotalCount;  // Toplam filtrelenmiş kayıt sayısı
+
+    // Form input'ları için tarih değerlerini Flatpickr'ın beklediği formata göre string'e çevir
+    var startDate = filter.StartDate?.ToString("dd.MM.yyyy");
+    var endDate = filter.EndDate?.ToString("dd.MM.yyyy");
+    var operationType = filter.OperationType; // İşlem tipi
+    var location = filter.Location;         // Lokasyon
+}
+
+@section Filters {
+    <form asp-controller="Image" asp-action="Index" method="get">
+        <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <div class="date-input-group">
+                <input type="text" id="startDate" name="StartDate" class="form-control" placeholder="gg.aa.yyyy" value="@startDate" />
+                <span class="input-icon"><i class="fas fa-calendar-alt"></i></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="endDate">End Date</label>
+            <div class="date-input-group">
+                <input type="text" id="endDate" name="EndDate" class="form-control" placeholder="gg.aa.yyyy" value="@endDate" />
+                <span class="input-icon"><i class="fas fa-calendar-alt"></i></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="operationType">Operation Type</label>
+            <select id="operationType" name="OperationType" class="custom-select">
+                <option value="" selected="@(string.IsNullOrEmpty(operationType))">All Operations</option>
+                <option value="Generation" selected="@(operationType == "Generation")">Generation</option>
+                <option value="Optimization" selected="@(operationType == "Optimization")">Optimization</option>
+                <option value="Analytics" selected="@(operationType == "Analytics")">Analytics</option>
+                <option value="Processing" selected="@(operationType == "Processing")">Processing</option>
+                <option value="Modeling" selected="@(operationType == "Modeling")">Modeling</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location (Country Code)</label>
+            <select id="location" name="Location" class="custom-select">
+                <option value="" selected="@(string.IsNullOrEmpty(location))">All Countries</option>
+                <option value="TR" selected="@(location == "TR")">TR</option>
+                <option value="UK" selected="@(location == "UK")">UK</option>
+                <option value="ES" selected="@(location == "ES")">ES</option>
+                <option value="NI" selected="@(location == "NI")">NI</option>
+                <option value="DE" selected="@(location == "DE")">DE</option>
+                <option value="US" selected="@(location == "US")">US</option>
+                <option value="CA" selected="@(location == "CA")">CA</option>
+                <option value="FR" selected="@(location == "FR")">FR</option>
+                <option value="IT" selected="@(location == "IT")">IT</option>
+                <option value="JP" selected="@(location == "JP")">JP</option>
+                <option value="AU" selected="@(location == "AU")">AU</option>
+                <option value="BR" selected="@(location == "BR")">BR</option>
+                <option value="ZA" selected="@(location == "ZA")">ZA</option>
+                <option value="AR" selected="@(location == "AR")">AR</option>
+                <option value="MX" selected="@(location == "MX")">MX</option>
+                <option value="NZ" selected="@(location == "NZ")">NZ</option>
+                <option value="IE" selected="@(location == "IE")">IE</option>
+                <option value="PL" selected="@(location == "PL")">PL</option>
+                <option value="GR" selected="@(location == "GR")">GR</option>
+                <option value="CN" selected="@(location == "CN")">CN</option>
+                <option value="IN" selected="@(location == "IN")">IN</option>
+                <option value="KR" selected="@(location == "KR")">KR</option>
+                <option value="SE" selected="@(location == "SE")">SE</option>
+                <option value="NO" selected="@(location == "NO")">NO</option>
+            </select>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn-primary-custom">Apply</button>
+            <button type="button" class="btn-secondary-custom" onclick="window.location.href='@Url.Action("Index", "Image")'">Clear</button>
+        </div>
+
+        <input type="hidden" name="PageNumber" value="@pageNumber" />
+        <input type="hidden" name="PageSize" value="@pageSize" />
+    </form>
+}
+
+<div class="image-card-grid">
+    @if (Model.Records != null && Model.Records.Any()) @* Model.Records boş değilse veya eleman içeriyorsa *@
+    {
+        @foreach (var card in Model.Records) @* Model.Records içindeki her bir kart üzerinde döngü *@
+        {
+            <div class="image-card">
+                <div class="card-tag @card.Tag.ToLower()">@card.Tag.ToUpper()</div>
+                <div class="card-icon"><i class="fas fa-camera"></i></div>
+                <div class="card-user-id">@card.UserId</div>
+                <div class="card-detail-group">
+                    <div class="card-detail-item">
+                        <span class="detail-label">LOCATION:</span>
+                        <span class="detail-value">@card.Location</span>
+                    </div>
+                    <div class="card-detail-item">
+                        <span class="detail-label">DATE:</span>
+                        <span class="detail-value">@card.Date.ToString("yyyy-MM-dd")</span>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="no-records-message">No images found matching the criteria.</p>
+    }
+</div>
+
+<nav aria-label="Page navigation" class="mt-4">
+    <ul class="pagination justify-content-center">
+        <li class="page-item @(pageNumber <= 1 ? "disabled" : "")">
+            <a class="page-link"
+               href="@Url.Action("Index", "Image", new ImageFilterViewModel { StartDate = filter.StartDate, EndDate = filter.EndDate, OperationType = operationType, Location = location, PageNumber = pageNumber - 1, PageSize = pageSize })"
+               aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span> Previous
+            </a>
+        </li>
+
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <li class="page-item @(i == pageNumber ? "active" : "")">
+                <a class="page-link"
+                   href="@Url.Action("Index", "Image", new ImageFilterViewModel { StartDate = filter.StartDate, EndDate = filter.EndDate, OperationType = operationType, Location = location, PageNumber = i, PageSize = pageSize })">
+                    @i
+                </a>
+            </li>
+        }
+
+        <li class="page-item @(pageNumber >= totalPages ? "disabled" : "")">
+            <a class="page-link"
+               href="@Url.Action("Index", "Image", new ImageFilterViewModel { StartDate = filter.StartDate, EndDate = filter.EndDate, OperationType = operationType, Location = location, PageNumber = pageNumber + 1, PageSize = pageSize })"
+               aria-label="Next">
+                Next <span aria-hidden="true">&raquo;</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Başlangıç tarihi için Flatpickr kurulumu
+            flatpickr("#startDate", {
+                dateFormat: "dd.MM.yyyy", // Gün, Ay, Yıl formatı (örn: 01.01.2023)
+                locale: "tr",             // Türkçe lokalizasyon kullan
+                allowInput: true,         // Kullanıcının manuel olarak tarih girmesine izin ver
+                wrap: true,               // İkon ile etkileşim için (HTML'de date-input-group sınıfına dikkat)
+                altInput: false,          // Alternatif bir input alanı kullanma (doğrudan ana inputu formatla)
+                enableTime: false         // Saat seçicisini devre dışı bırak (sadece tarih)
+            });
+
+            // Bitiş tarihi için Flatpickr kurulumu (yukarıdakiyle aynı ayarlar)
+            flatpickr("#endDate", {
+                dateFormat: "dd.MM.yyyy",
+                locale: "tr",
+                allowInput: true,
+                wrap: true,
+                altInput: false,
+                enableTime: false
+            });
+        });
+    </script>
+}
